@@ -1,0 +1,408 @@
+type WeeklyScheduleEntry = 
+ record {
+   dayOfWeek: nat;
+   endHour: nat;
+   endMinute: nat;
+   isAvailable: bool;
+   startHour: nat;
+   startMinute: nat;
+ };
+type VitalSignsInput = 
+ record {
+   appointmentId: opt AppointmentId;
+   bloodPressureDiastolic: opt nat;
+   bloodPressureSystolic: opt nat;
+   heartRate: opt nat;
+   heightCm: opt float64;
+   patientId: PatientId;
+   temperature: opt float64;
+   weightKg: opt float64;
+ };
+type VitalSigns = 
+ record {
+   appointmentId: opt AppointmentId;
+   bloodPressureDiastolic: opt nat;
+   bloodPressureSystolic: opt nat;
+   heartRate: opt nat;
+   heightCm: opt float64;
+   id: nat;
+   patientId: PatientId;
+   recordedAt: Timestamp;
+   recordedBy: UserId;
+   temperature: opt float64;
+   weightKg: opt float64;
+ };
+type UserRole = 
+ variant {
+   admin;
+   guest;
+   user;
+ };
+type UserId = principal;
+type Timestamp = int;
+type StaffRole = 
+ variant {
+   admin;
+   doctor;
+   receptionist;
+ };
+type StaffProfileInput = 
+ record {
+   email: text;
+   firstName: text;
+   lastName: text;
+   phone: text;
+   role: StaffRole;
+   specialization: text;
+ };
+type StaffProfile = 
+ record {
+   createdAt: Timestamp;
+   email: text;
+   firstName: text;
+   id: StaffId;
+   isActive: bool;
+   lastName: text;
+   phone: text;
+   "principal": UserId;
+   role: StaffRole;
+   specialization: text;
+ };
+type StaffId = nat;
+type ServiceId = nat;
+type ServiceCatalogItem = 
+ record {
+   category: text;
+   createdAt: Timestamp;
+   description: text;
+   durationMinutes: nat;
+   id: ServiceId;
+   isActive: bool;
+   name: text;
+   price: nat;
+   updatedAt: Timestamp;
+ };
+type ServiceCatalogInput = 
+ record {
+   category: text;
+   description: text;
+   durationMinutes: nat;
+   isActive: bool;
+   name: text;
+   price: nat;
+ };
+type RevenueReport = 
+ record {
+   byDoctor: vec record {
+                   StaffId;
+                   nat;
+                 };
+   byService: vec record {
+                    ServiceId;
+                    nat;
+                  };
+   paidInvoices: nat;
+   pendingRevenue: nat;
+   totalInvoices: nat;
+   totalRevenue: nat;
+ };
+type ProviderAvailabilityInput = 
+ record {
+   appointmentDurationMinutes: nat;
+   blockedDates: vec text;
+   breakEndHour: opt nat;
+   breakEndMinute: opt nat;
+   breakStartHour: opt nat;
+   breakStartMinute: opt nat;
+   staffId: StaffId;
+   weeklySchedule: vec WeeklyScheduleEntry;
+ };
+type ProviderAvailability = 
+ record {
+   appointmentDurationMinutes: nat;
+   blockedDates: vec text;
+   breakEndHour: opt nat;
+   breakEndMinute: opt nat;
+   breakStartHour: opt nat;
+   breakStartMinute: opt nat;
+   id: AvailabilityId;
+   staffId: StaffId;
+   updatedAt: Timestamp;
+   weeklySchedule: vec WeeklyScheduleEntry;
+ };
+type PaymentStatus = 
+ variant {
+   paid;
+   partial;
+   unpaid;
+ };
+type PaymentInput = 
+ record {
+   amount: nat;
+   invoiceId: InvoiceId;
+   method: text;
+   notes: text;
+ };
+type Payment = 
+ record {
+   amount: nat;
+   id: nat;
+   invoiceId: InvoiceId;
+   method: text;
+   notes: text;
+   paidAt: Timestamp;
+   patientId: PatientId;
+ };
+type PatientProfileInput = 
+ record {
+   address: text;
+   dateOfBirth: text;
+   email: text;
+   emergencyContact: EmergencyContact;
+   firstName: text;
+   gender: text;
+   lastName: text;
+   phone: text;
+ };
+type PatientProfile = 
+ record {
+   address: text;
+   createdAt: Timestamp;
+   dateOfBirth: text;
+   email: text;
+   emergencyContact: EmergencyContact;
+   firstName: text;
+   gender: text;
+   id: PatientId;
+   lastName: text;
+   phone: text;
+   "principal": UserId;
+   updatedAt: Timestamp;
+ };
+type PatientId = nat;
+type MedicationInput = 
+ record {
+   dosage: text;
+   endDate: opt text;
+   frequency: text;
+   isActive: bool;
+   name: text;
+   notes: text;
+   patientId: PatientId;
+   startDate: text;
+ };
+type Medication = 
+ record {
+   dosage: text;
+   endDate: opt text;
+   frequency: text;
+   id: nat;
+   isActive: bool;
+   name: text;
+   notes: text;
+   patientId: PatientId;
+   prescribedBy: opt UserId;
+   startDate: text;
+ };
+type MedicalRecordInput = 
+ record {
+   appointmentId: opt AppointmentId;
+   chiefComplaint: text;
+   diagnosis: text;
+   followUpInstructions: text;
+   patientId: PatientId;
+   treatmentNotes: text;
+ };
+type MedicalRecord = 
+ record {
+   appointmentId: opt AppointmentId;
+   chiefComplaint: text;
+   createdAt: Timestamp;
+   createdBy: UserId;
+   diagnosis: text;
+   followUpInstructions: text;
+   id: nat;
+   patientId: PatientId;
+   treatmentNotes: text;
+ };
+type InvoiceLineItemInput = 
+ record {
+   quantity: nat;
+   serviceId: ServiceId;
+ };
+type InvoiceLineItem = 
+ record {
+   quantity: nat;
+   serviceId: ServiceId;
+   serviceName: text;
+   total: nat;
+   unitPrice: nat;
+ };
+type InvoiceInput = 
+ record {
+   appointmentId: AppointmentId;
+   lineItems: vec InvoiceLineItemInput;
+   notes: text;
+   tax: nat;
+ };
+type InvoiceId = nat;
+type Invoice = 
+ record {
+   amountPaid: nat;
+   appointmentId: AppointmentId;
+   createdAt: Timestamp;
+   id: InvoiceId;
+   lineItems: vec InvoiceLineItem;
+   notes: text;
+   patientId: PatientId;
+   paymentStatus: PaymentStatus;
+   staffId: StaffId;
+   subtotal: nat;
+   tax: nat;
+   total: nat;
+   updatedAt: Timestamp;
+ };
+type EmergencyContact = 
+ record {
+   name: text;
+   phone: text;
+   relationship: text;
+ };
+type AvailableSlot = 
+ record {
+   date: text;
+   endTime: text;
+   staffId: StaffId;
+   startTime: text;
+ };
+type AvailabilityId = nat;
+type AppointmentUpdateInput = 
+ record {
+   appointmentId: AppointmentId;
+   notes: opt text;
+   scheduledDate: opt text;
+   scheduledEndTime: opt text;
+   scheduledStartTime: opt text;
+   serviceId: opt ServiceId;
+   staffId: opt StaffId;
+   status: opt AppointmentStatus;
+ };
+type AppointmentStatus = 
+ variant {
+   cancelled;
+   completed;
+   noShow;
+   scheduled;
+ };
+type AppointmentInput = 
+ record {
+   notes: text;
+   patientId: PatientId;
+   scheduledDate: text;
+   scheduledEndTime: text;
+   scheduledStartTime: text;
+   serviceId: ServiceId;
+   staffId: StaffId;
+ };
+type AppointmentId = nat;
+type Appointment = 
+ record {
+   createdAt: Timestamp;
+   createdBy: UserId;
+   id: AppointmentId;
+   notes: text;
+   patientId: PatientId;
+   scheduledDate: text;
+   scheduledEndTime: text;
+   scheduledStartTime: text;
+   serviceId: ServiceId;
+   staffId: StaffId;
+   status: AppointmentStatus;
+   updatedAt: Timestamp;
+ };
+type AllergyInput = 
+ record {
+   allergen: text;
+   notes: text;
+   patientId: PatientId;
+   reaction: text;
+   severity: text;
+ };
+type Allergy = 
+ record {
+   allergen: text;
+   id: nat;
+   notes: text;
+   patientId: PatientId;
+   reaction: text;
+   severity: text;
+ };
+service : {
+  _initializeAccessControl: () -> ();
+  addAllergy: (input: AllergyInput) -> (Allergy);
+  addMedicalRecord: (input: MedicalRecordInput) -> (MedicalRecord);
+  addMedication: (input: MedicationInput) -> (Medication);
+  addVitalSigns: (input: VitalSignsInput) -> (VitalSigns);
+  assignCallerUserRole: (user: principal, role: UserRole) -> ();
+  cancelAppointment: (appointmentId: AppointmentId) -> (bool);
+  createAppointment: (input: AppointmentInput) -> (Appointment);
+  createInvoice: (input: InvoiceInput) -> (Invoice);
+  createService: (input: ServiceCatalogInput) -> (ServiceCatalogItem);
+  createStaffMember: (input: StaffProfileInput, "principal": principal) ->
+   (StaffProfile);
+  deactivateStaffMember: (staffId: StaffId) -> (bool);
+  deleteService: (serviceId: ServiceId) -> (bool);
+  getAppointmentById: (appointmentId: AppointmentId) ->
+   (opt Appointment) query;
+  getAppointmentMetrics: (fromDate: text, toDate: text) ->
+   (record {
+      byDoctor: vec record {
+                      StaffId;
+                      nat;
+                    };
+      byStatus: vec record {
+                      text;
+                      nat;
+                    };
+    }) query;
+  getAvailableSlots: (staffId: StaffId, date: text) ->
+   (vec AvailableSlot) query;
+  getCallerUserRole: () -> (UserRole) query;
+  getInvoiceById: (invoiceId: InvoiceId) -> (opt Invoice) query;
+  getMyAppointments: () -> (vec Appointment) query;
+  getMyInvoices: () -> (vec Invoice) query;
+  getMyPatientProfile: () -> (opt PatientProfile) query;
+  getMyStaffProfile: () -> (opt StaffProfile) query;
+  getPatientAllergies: (patientId: PatientId) -> (vec Allergy) query;
+  getPatientById: (patientId: PatientId) -> (opt PatientProfile) query;
+  getPatientMedicalRecords: (patientId: PatientId) ->
+   (vec MedicalRecord) query;
+  getPatientMedications: (patientId: PatientId) -> (vec Medication) query;
+  getPatientVitals: (patientId: PatientId) -> (vec VitalSigns) query;
+  getProviderAvailability: (staffId: StaffId) ->
+   (opt ProviderAvailability) query;
+  getRevenueReport: (fromDate: text, toDate: text) -> (RevenueReport) query;
+  getServiceById: (serviceId: ServiceId) -> (opt ServiceCatalogItem) query;
+  getStaffById: (staffId: StaffId) -> (opt StaffProfile) query;
+  getTodaysAppointments: (staffId: StaffId, todayDate: text) ->
+   (vec Appointment) query;
+  isCallerAdmin: () -> (bool) query;
+  listAppointmentsByDateRange: (fromDate: text, toDate: text) ->
+   (vec Appointment) query;
+  listAppointmentsByStaff: (staffId: StaffId) -> (vec Appointment) query;
+  listInvoicesByStatus: (status: PaymentStatus) -> (vec Invoice) query;
+  listPatients: () -> (vec PatientProfile) query;
+  listProviders: () -> (vec StaffProfile) query;
+  listServices: (includeInactive: bool) -> (vec ServiceCatalogItem) query;
+  listStaff: () -> (vec StaffProfile) query;
+  recordPayment: (input: PaymentInput) -> (Payment);
+  registerPatient: (input: PatientProfileInput) -> (PatientProfile);
+  searchPatients: (searchQuery: text) -> (vec PatientProfile) query;
+  setProviderAvailability: (input: ProviderAvailabilityInput) ->
+   (ProviderAvailability);
+  updateAppointment: (input: AppointmentUpdateInput) -> (opt Appointment);
+  updateService: (serviceId: ServiceId, input: ServiceCatalogInput) ->
+   (opt ServiceCatalogItem);
+  updateStaffMember: (staffId: StaffId, input: StaffProfileInput) ->
+   (opt StaffProfile);
+}

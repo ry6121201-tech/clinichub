@@ -1,0 +1,282 @@
+// Version: 1.0.0
+type Allergy__803386917 =
+  {
+    allergen : Text;
+    id : Nat;
+    notes : Text;
+    patientId : PatientId__602936852;
+    reaction : Text;
+    severity : Text
+  };
+type AppointmentId__729317175 = Nat;
+type AppointmentStatus__949193971 =
+  {#cancelled; #completed; #noShow; #scheduled};
+type Appointment__77617247 =
+  {
+    createdAt : Timestamp__301639476;
+    createdBy : UserId__158757552;
+    id : AppointmentId__729317175;
+    notes : Text;
+    patientId : PatientId__602936852;
+    scheduledDate : Text;
+    scheduledEndTime : Text;
+    scheduledStartTime : Text;
+    serviceId : ServiceId__271116140;
+    staffId : StaffId__126722056;
+    status : AppointmentStatus__949193971;
+    updatedAt : Timestamp__301639476
+  };
+type AvailabilityId__244845988 = Nat;
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type EmergencyContact__344974140 =
+  {name : Text; phone : Text; relationship : Text};
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type InvoiceId__909937669 = Nat;
+type InvoiceLineItem__777403198 =
+  {
+    quantity : Nat;
+    serviceId : ServiceId__271116140;
+    serviceName : Text;
+    total : Nat;
+    unitPrice : Nat
+  };
+type Invoice__752737744 =
+  {
+    amountPaid : Nat;
+    appointmentId : AppointmentId__729317175;
+    createdAt : Timestamp__301639476;
+    id : InvoiceId__909937669;
+    lineItems : [InvoiceLineItem__777403198];
+    notes : Text;
+    patientId : PatientId__602936852;
+    paymentStatus : PaymentStatus__671551282;
+    staffId : StaffId__126722056;
+    subtotal : Nat;
+    tax : Nat;
+    total : Nat;
+    updatedAt : Timestamp__301639476
+  };
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type Map__158565046<K, V> = Map__297112838<K, V>;
+type Map__297112838<K, V> =
+  {var root : Node__46230540<K, V>; var size : Nat__490723111};
+type Map__605269027<K, V> = Map__158565046<K, V>;
+type MedicalRecord__629841851 =
+  {
+    appointmentId : ?AppointmentId__729317175;
+    chiefComplaint : Text;
+    createdAt : Timestamp__301639476;
+    createdBy : UserId__158757552;
+    diagnosis : Text;
+    followUpInstructions : Text;
+    id : Nat;
+    patientId : PatientId__602936852;
+    treatmentNotes : Text
+  };
+type Medication__453117933 =
+  {
+    dosage : Text;
+    endDate : ?Text;
+    frequency : Text;
+    id : Nat;
+    isActive : Bool;
+    name : Text;
+    notes : Text;
+    patientId : PatientId__602936852;
+    prescribedBy : ?UserId__158757552;
+    startDate : Text
+  };
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type PatientId__602936852 = Nat;
+type PatientProfile__159402211 =
+  {
+    address : Text;
+    createdAt : Timestamp__301639476;
+    dateOfBirth : Text;
+    email : Text;
+    emergencyContact : EmergencyContact__344974140;
+    firstName : Text;
+    gender : Text;
+    id : PatientId__602936852;
+    lastName : Text;
+    phone : Text;
+    principal : UserId__158757552;
+    updatedAt : Timestamp__301639476
+  };
+type PaymentStatus__671551282 = {#paid; #partial; #unpaid};
+type Payment__64787808 =
+  {
+    amount : Nat;
+    id : Nat;
+    invoiceId : InvoiceId__909937669;
+    method : Text;
+    notes : Text;
+    paidAt : Timestamp__301639476;
+    patientId : PatientId__602936852
+  };
+type ProviderAvailability__967118667 =
+  {
+    appointmentDurationMinutes : Nat;
+    blockedDates : [Text];
+    breakEndHour : ?Nat;
+    breakEndMinute : ?Nat;
+    breakStartHour : ?Nat;
+    breakStartMinute : ?Nat;
+    id : AvailabilityId__244845988;
+    staffId : StaffId__126722056;
+    updatedAt : Timestamp__301639476;
+    weeklySchedule : [WeeklyScheduleEntry__983188773]
+  };
+type ServiceCatalogItem__45456131 =
+  {
+    category : Text;
+    createdAt : Timestamp__301639476;
+    description : Text;
+    durationMinutes : Nat;
+    id : ServiceId__271116140;
+    isActive : Bool;
+    name : Text;
+    price : Nat;
+    updatedAt : Timestamp__301639476
+  };
+type ServiceId__271116140 = Nat;
+type StaffId__126722056 = Nat;
+type StaffProfile__442645431 =
+  {
+    createdAt : Timestamp__301639476;
+    email : Text;
+    firstName : Text;
+    id : StaffId__126722056;
+    isActive : Bool;
+    lastName : Text;
+    phone : Text;
+    principal : UserId__158757552;
+    role : StaffRole__235275101;
+    specialization : Text
+  };
+type StaffRole__235275101 = {#admin; #doctor; #receptionist};
+type Timestamp__301639476 = Int;
+type UserId__158757552 = Principal;
+type UserRole__1054455867 = {#admin; #guest; #user};
+type VitalSigns__198163249 =
+  {
+    appointmentId : ?AppointmentId__729317175;
+    bloodPressureDiastolic : ?Nat;
+    bloodPressureSystolic : ?Nat;
+    heartRate : ?Nat;
+    heightCm : ?Float;
+    id : Nat;
+    patientId : PatientId__602936852;
+    recordedAt : Timestamp__301639476;
+    recordedBy : UserId__158757552;
+    temperature : ?Float;
+    weightKg : ?Float
+  };
+type WeeklyScheduleEntry__983188773 =
+  {
+    dayOfWeek : Nat;
+    endHour : Nat;
+    endMinute : Nat;
+    isAvailable : Bool;
+    startHour : Nat;
+    startMinute : Nat
+  };
+actor {
+  stable accessControlState :
+    {
+      var adminAssigned : Bool;
+      userRoles : Map__605269027<Principal, UserRole__1054455867>
+    };
+  stable appointments :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Appointment__77617247]];
+      var elementIndex : Nat__490723111
+    };
+  stable invoices :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Invoice__752737744]];
+      var elementIndex : Nat__490723111
+    };
+  stable nextAllergyId : {var n : Nat};
+  stable nextAppointmentId : {var n : Nat};
+  stable nextAvailabilityId : {var n : Nat};
+  stable nextInvoiceId : {var n : Nat};
+  stable nextMedicationId : {var n : Nat};
+  stable nextPatientId : {var n : Nat};
+  stable nextPaymentId : {var n : Nat};
+  stable nextRecordId : {var n : Nat};
+  stable nextServiceId : {var n : Nat};
+  stable nextStaffId : {var n : Nat};
+  stable nextVitalsId : {var n : Nat};
+  stable patientAllergies :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Allergy__803386917]];
+      var elementIndex : Nat__490723111
+    };
+  stable patientMedications :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Medication__453117933]];
+      var elementIndex : Nat__490723111
+    };
+  stable patientRecords :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?MedicalRecord__629841851]];
+      var elementIndex : Nat__490723111
+    };
+  stable patientVitals :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?VitalSigns__198163249]];
+      var elementIndex : Nat__490723111
+    };
+  stable patients :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?PatientProfile__159402211]];
+      var elementIndex : Nat__490723111
+    };
+  stable payments :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Payment__64787808]];
+      var elementIndex : Nat__490723111
+    };
+  stable principalPatientIndex :
+    {
+      var root : Node__46230540<UserId__158757552, PatientId__602936852>;
+      var size : Nat__490723111
+    };
+  stable principalStaffIndex :
+    {
+      var root : Node__46230540<UserId__158757552, StaffId__126722056>;
+      var size : Nat__490723111
+    };
+  stable providerAvailabilities :
+    {
+      var root :
+        Node__46230540<StaffId__126722056, ProviderAvailability__967118667>;
+      var size : Nat__490723111
+    };
+  stable services :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?ServiceCatalogItem__45456131]];
+      var elementIndex : Nat__490723111
+    };
+  stable staffList :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?StaffProfile__442645431]];
+      var elementIndex : Nat__490723111
+    }
+};

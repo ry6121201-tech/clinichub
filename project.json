@@ -1,0 +1,24 @@
+{
+  "overview": "ClinicHub is a comprehensive health clinic management system for staff and patients. Admins, doctors, receptionists, and patients each get tailored dashboards with role-based access. Features include appointment scheduling with self-booking, complete patient medical records, staff directory, billing and invoicing, service catalog, and analytics reports.",
+  "features": [
+    "Role-based login for admin, doctor, receptionist, and patient",
+    "Appointment calendar with patient self-booking and staff management",
+    "Patient profiles with vitals, allergies, medications, and medical history",
+    "Staff directory with weekly availability scheduling",
+    "Billing and invoicing with payment status tracking",
+    "Service catalog with CRUD management",
+    "Revenue and appointment reports with filters"
+  ],
+  "category": "productivity",
+  "tags": [
+    "health",
+    "clinic",
+    "appointments",
+    "medical",
+    "patient-management",
+    "billing",
+    "scheduling",
+    "reports"
+  ],
+  "last_updated": "2026-04-16T10:51:16.014Z"
+}
